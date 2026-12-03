@@ -11,7 +11,8 @@ button:disabled{opacity:.5}.c{background:#141a2a;border:1px solid #2a3350;border
 </style></head><body><div class="w"><h1>re:<span>Connect</span></h1>
 <p class="s">AI networking assistant for AWS re:Invent attendees. Tell me your goals, I'll tell you who to meet.</p>
 <textarea id="g" placeholder="e.g. Startup CTO looking for GenAI partners and to hire ML engineers"></textarea>
-<button id="b" onclick="go()">Find my top 3 matches</button><div id="o"></div></div>
+<button id="b" onclick="go()">Find my top 3 matches</button><div id="o"></div>
+<p class="s" style="font-size:12px;margin-top:28px">Demo: attendee profiles are fictional. Sessions and events come from the real AWS re:Invent 2026 agenda (Las Vegas, Nov 30 - Dec 4, times in PT). Confirm room and time in the AWS Events app.</p></div>
 <script>
 const API='https://rha37nkf4vpqrrnq3htpae7mku0ycveq.lambda-url.us-east-1.on.aws';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -22,7 +23,7 @@ const d=await r.json();if(!r.ok)throw new Error(d.error);
 o.innerHTML=d.matches.map(m=>`<div class="c"><h3>${esc(m.attendee.name)}</h3>
 <div class="r">${esc(m.attendee.role)} · ${esc(m.attendee.company)}</div>
 <div class="t">Why meet</div><div>${esc(m.why)}</div>
-<div class="t">Find them at</div><div>${esc(m.session.title)} · ${esc(m.session.time)} · ${esc(m.session.venue)}</div>
+<div class="t">Find them at</div><div>${m.session.code?'<b>'+esc(m.session.code)+'</b> · ':''}${esc(m.session.title)} · ${esc(m.session.time)} PT · ${esc(m.session.venue)}</div>
 <div class="t">Intro message</div><div class="i">${esc(m.intro)}</div></div>`).join('')}
 catch(e){o.innerHTML='<div class="e">'+esc(e.message)+'</div>'}
 b.disabled=false;b.textContent='Find my top 3 matches'}

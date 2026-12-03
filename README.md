@@ -10,7 +10,9 @@ AI networking assistant for AWS re:Invent attendees. Describe your goals and get
 - **Amazon Bedrock** (Converse API, Claude Haiku 4.5) picks the best 3 matches from the attendee and session data and writes the intro messages.
 
 ## Data
-Attendees and sessions are fictional and hardcoded in `lambda_function.py`. No real attendee data is used. The official re:Invent catalog requires an attendee sign-in (AWS Builder ID), so it is not bundled.
+- **Sessions and events (`sessions.py`):** 44 real re:Invent 2026 items (keynotes, security sessions, AI/data sessions, official AWS activities and public third-party events), compiled from public agendas. Where a time or room is not published, the app says to check the AWS Events app.
+- **Attendees (`lambda_function.py`):** 15 fictional demo profiles. There is no public list of real attendees, and no real people's data is used.
+- The official session catalog API requires an attendee sign-in (AWS Builder ID), so it is not called.
 
 ## Deploy
 ```bash

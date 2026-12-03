@@ -1,4 +1,5 @@
 import json, os, re, boto3
+from sessions import SESSIONS
 
 MODEL_ID = os.environ.get("MODEL_ID", "us.anthropic.claude-haiku-4-5-20251001-v1:0")
 br = boto3.client("bedrock-runtime")
@@ -21,24 +22,12 @@ A = [
  (15,"Fatima Rahman","Director of AI","MediCore","Healthcare AI, compliance","Find GenAI vendors and ML hires"),
 ]
 ATT = {a[0]: dict(id=a[0],name=a[1],role=a[2],company=a[3],interests=a[4],goals=a[5]) for a in A}
-S = [
- (1,"GenAI Builders Meetup","Tue 9:00 AM","Venetian, Level 2 Hall B"),
- (2,"Agents on Bedrock Workshop","Tue 1:00 PM","Caesars Forum, Room 112"),
- (3,"Startup Founders Mixer","Tue 6:00 PM","MGM Grand, Rooftop"),
- (4,"Scaling MLOps Chalk Talk","Wed 10:00 AM","Venetian, Room 305"),
- (5,"Securing LLM Applications","Wed 1:30 PM","Mandalay Bay, Room 204"),
- (6,"AWS Partner Summit Networking","Wed 4:00 PM","Wynn, Salon 3"),
- (7,"Serverless Deep Dive","Thu 9:30 AM","Venetian, Room 410"),
- (8,"Data Governance for Regulated Industries","Thu 11:00 AM","Caesars Forum, Room 220"),
- (9,"Hiring in AI: Talent Roundtable","Thu 2:00 PM","MGM Grand, Room 101"),
- (10,"Closing Happy Hour","Thu 5:30 PM","Venetian Expo, Bar 7"),
-]
-SES = {s[0]: dict(id=s[0],title=s[1],time=s[2],venue=s[3]) for s in S}
+SES = {x['id']: x for x in SESSIONS}
 
 SYSTEM = ("You are re:Connect, a networking matchmaker for AWS re:Invent. Given the user's goals, the attendee list and the session list, "
  "pick the 3 best attendees to meet. Respond with ONLY JSON: "
  '{"matches":[{"attendee_id":int,"why":"1-2 sentences","session_id":int,"intro":"short friendly 2-sentence intro message from the user"}]}. '
- "Use only ids from the data. Pick the session where meeting is most plausible.")
+ "Use only ids from the data. Attendees are fictional demo profiles; sessions are the real re:Invent 2026 agenda (times PT). Pick the real session or event where meeting that person is most plausible given their interests, preferring ones with a published time.")
 
 def ask(goals):
     prompt = f"ATTENDEES:\n{json.dumps(list(ATT.values()))}\n\nSESSIONS:\n{json.dumps(list(SES.values()))}\n\nMY GOALS:\n{goals}"
