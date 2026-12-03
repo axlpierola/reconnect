@@ -11,6 +11,5 @@ AI networking helper for AWS re:Invent attendees. Describe your goals and get yo
 ## AWS services
 - AWS Lambda (Python 3.13, Function URL)
 - Amazon Bedrock (Converse API, Anthropic Claude)
-- AWS IAM, Amazon CloudWatch Logs
 
 All attendee data is fictional and hardcoded. There is no database.
